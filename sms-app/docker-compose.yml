@@ -1,0 +1,30 @@
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: sms-mongodb
+    volumes:
+      - sms-mongo-data:/data/db
+    ports:
+      - "27018:27017"
+
+  backend:
+    build: ./backend
+    container_name: sms-backend
+    ports:
+      - "5001:5000"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/sms-app
+    depends_on:
+      - mongodb
+
+  frontend:
+    build: ./frontend
+    container_name: sms-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  sms-mongo-data:
