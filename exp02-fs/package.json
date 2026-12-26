@@ -1,0 +1,14 @@
+{
+  "name": "exp02-fs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "file-crud.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node file-crud.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
